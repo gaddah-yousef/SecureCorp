@@ -1,0 +1,16 @@
+$ORIGIN securecorp.test.
+$TTL 300
+@ IN SOA dns.securecorp.test. hostmaster.securecorp.test. (
+  2026122101 3600 600 604800 300 )
+@ IN NS dns.securecorp.test.
+@ IN MX 10 mail.securecorp.test.
+dns IN A 192.168.20.10
+srv01 IN A 192.168.20.10
+mail IN A 192.168.20.10
+fw01 IN A 192.168.10.1
+pc01 IN A 192.168.10.100
+soc IN CNAME srv01
+www IN CNAME srv01
+intranet IN CNAME srv01
+grafana IN CNAME srv01
+ldap IN CNAME srv01

@@ -1,0 +1,11 @@
+acl lab { 127.0.0.1; 192.168.10.0/24; 192.168.20.0/24; };
+options {
+    directory "/var/cache/bind";
+    listen-on { 127.0.0.1; 192.168.20.10; };
+    listen-on-v6 { none; };
+    allow-query { lab; };
+    allow-recursion { lab; };
+    forward only;
+    forwarders { 1.1.1.1; };
+    dnssec-validation auto;
+};

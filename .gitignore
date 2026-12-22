@@ -1,0 +1,14 @@
+proof/
+*.png
+*.jpg
+*.pass
+*.key
+*.pem
+*.crt
+*.vdi
+*.log
+*.zip
+*.pending
+.env*
+__pycache__/
+*.pyc

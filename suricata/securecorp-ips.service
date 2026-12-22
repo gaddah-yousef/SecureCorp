@@ -1,0 +1,17 @@
+[Unit]
+Description=SecureCorp Suricata NFQUEUE 42
+After=network-online.target securecorp-fw.service
+Wants=network-online.target
+Conflicts=suricata.service
+
+[Service]
+Type=simple
+ExecStartPre=/usr/bin/suricata -T -c /etc/suricata/suricata.yaml -S /etc/suricata/securecorp.rules
+ExecStart=/usr/bin/suricata -c /etc/suricata/suricata.yaml -S /etc/suricata/securecorp.rules -q 42
+ExecStartPost=/usr/local/sbin/securecorp-queue start
+ExecStopPost=/usr/local/sbin/securecorp-queue stop
+Restart=on-failure
+RestartSec=10s
+
+[Install]
+WantedBy=multi-user.target

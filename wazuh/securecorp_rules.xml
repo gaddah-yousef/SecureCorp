@@ -1,0 +1,6 @@
+<group name="securecorp,web,">
+  <rule id="110201" level="7">
+    <match>SecureCorp WAF validation</match>
+    <description>SecureCorp - ModSecurity a bloque la requete de validation</description>
+  </rule>
+</group>

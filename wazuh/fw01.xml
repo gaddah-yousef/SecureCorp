@@ -1,0 +1,7 @@
+<ossec_config>
+  <localfile>
+    <log_format>json</log_format>
+    <location>/var/log/suricata/eve.json</location>
+    <ignore type="PCRE2">"event_type" *: *"stats"</ignore>
+  </localfile>
+</ossec_config>

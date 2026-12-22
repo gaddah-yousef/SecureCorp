@@ -1,0 +1,13 @@
+<ossec_config>
+  <command>
+    <name>soc-incident</name>
+    <executable>soc-incident</executable>
+    <timeout_allowed>no</timeout_allowed>
+  </command>
+  <active-response>
+    <disabled>no</disabled>
+    <command>soc-incident</command>
+    <location>server</location>
+    <rules_id>30411</rules_id>
+  </active-response>
+</ossec_config>

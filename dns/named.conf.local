@@ -1,0 +1,5 @@
+zone "securecorp.test" {
+    type primary;
+    file "/etc/bind/db.securecorp.test";
+    allow-transfer { none; };
+};

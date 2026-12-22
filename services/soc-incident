@@ -1,0 +1,22 @@
+#!/usr/bin/python3
+import json, sys, os, pathlib, subprocess, time, fcntl
+event=json.loads(sys.stdin.readline())
+if event.get('command') != 'add':
+    sys.exit(0)
+a=event['parameters']['alert']
+if str(a['rule']['id']) != '30411':
+    sys.exit(0)
+os.umask(0o077)
+folder=pathlib.Path('/var/log/securecorp')
+folder.mkdir(mode=0o700, exist_ok=True)
+with (folder/'incidents.jsonl').open('a') as log:
+    fcntl.flock(log,fcntl.LOCK_EX)
+    row=dict(timestamp=a['timestamp'],id=a['id'],source=a.get('data',{}).get('srcip'),rule=30411)
+    log.write(json.dumps(row)+'\n')
+    log.flush()
+    stamp=folder/'last-mail'
+    if stamp.exists() and time.time()-stamp.stat().st_mtime < 300:
+        sys.exit(0)
+    msg='From: wazuh@securecorp.test\nTo: socops@securecorp.test\nSubject: [SOC] Refus WAF 30411\n\n'+json.dumps(row)+'\n'
+    subprocess.run(['/usr/sbin/sendmail','-i','-f','wazuh@securecorp.test','socops@securecorp.test'],input=msg,text=True,timeout=15,check=True)
+    stamp.touch()

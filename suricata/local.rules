@@ -1,0 +1,2 @@
+alert dns any any -> 192.168.20.10 53 (msg:"SecureCorp DNS validation"; dns.query; content:"soc.securecorp.test"; nocase; startswith; endswith; sid:1000101; rev:1;)
+drop dns any any -> 192.168.20.10 53 (msg:"SecureCorp IPS test domain"; dns.query; content:"blocked.securecorp.test"; nocase; startswith; endswith; sid:1000102; rev:1;)
